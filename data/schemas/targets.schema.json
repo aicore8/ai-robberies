@@ -102,6 +102,46 @@
           "minimum": 0,
           "maximum": 100
         },
+        "loot": {
+          "description": "Loot table: One row is picked by weight on top of the fixed reward. Leave empty for none.",
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "description": "Item",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48
+              },
+              "min": {
+                "description": "Min",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "max": {
+                "description": "Max",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "weight": {
+                "description": "Weight",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            },
+            "required": [
+              "item",
+              "min",
+              "max",
+              "weight"
+            ]
+          }
+        },
         "door": {
           "description": "Doorlock door: The id of a door in ai-doorlock. Empty: the vault object below swings instead.",
           "type": "string",

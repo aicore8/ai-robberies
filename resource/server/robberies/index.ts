@@ -5,7 +5,13 @@ import {
   isNear,
   onClientCallback,
 } from "@aicore8/lib/server";
-import { fail, oneArg, readText, rollChance } from "@aicore8/lib/shared";
+import {
+  fail,
+  inHours,
+  oneArg,
+  readText,
+  rollChance,
+} from "@aicore8/lib/shared";
 import { Locale } from "common";
 import { EVENTS } from "common/robbery";
 import { content, policeOnDuty } from "../content";
@@ -43,6 +49,8 @@ onClientCallback(
     if (robbed.get(id) === true) return fail("ROB_ERR_EMPTY");
     if (robberies.taken(target, source)) return fail("ROB_ERR_BUSY");
     if (policeOnDuty() < place.minPolice) return fail("ROB_ERR_POLICE");
+    if (!inHours(new Date().getHours(), place.openFrom, place.openTo))
+      return fail("ROB_ERR_HOURS");
     if (target.item && !inventory.hasItem(source, target.item))
       return fail("ROB_ERR_ITEM");
     if (

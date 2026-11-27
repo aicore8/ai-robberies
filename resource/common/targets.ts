@@ -1,4 +1,4 @@
-import { bool, int, num, str } from "@aicore8/lib/shared";
+import { bool, int, num, record, str } from "@aicore8/lib/shared";
 import { point, type Point } from "./point";
 
 /**
@@ -33,6 +33,8 @@ export interface Target {
   reward: string;
   rewardMin: number;
   rewardMax: number;
+  /** Loot table (kora_robberies): one entry picked by weight on top of the fixed reward. */
+  loot: LootEntry[];
   /** ai-doorlock door id (door targets). */
   door: string;
   /** Door targets without a door id swing this map object (a bank vault) locally on every client. */
@@ -43,6 +45,32 @@ export interface Target {
   minigame: TargetMinigame;
   difficulty: "easy" | "medium" | "hard";
 }
+
+export interface LootEntry {
+  item: string;
+  min: number;
+  max: number;
+  weight: number;
+}
+
+const readLoot = (v: unknown): LootEntry[] =>
+  Array.isArray(v)
+    ? v.slice(0, 20).flatMap((row) => {
+        const r = record(row);
+        const item = str(r.item, "", 48);
+        const min = int(r.min, 1, 1, 100);
+        return item
+          ? [
+              {
+                item,
+                min,
+                max: Math.max(min, int(r.max, min, 1, 100)),
+                weight: int(r.weight, 1, 0, 1000),
+              },
+            ]
+          : [];
+      })
+    : [];
 
 export type TargetMinigame = "auto" | "none" | "skillCheck" | "lockpick";
 const MINIGAMES: TargetMinigame[] = ["auto", "none", "skillCheck", "lockpick"];
@@ -82,6 +110,7 @@ export function readTarget(id: string, v: Record<string, unknown>): Target {
     reward: str(v.reward, "", 48),
     rewardMin,
     rewardMax: Math.max(rewardMin, int(v.rewardMax, 0, 0, 100)),
+    loot: readLoot(v.loot),
     door: str(v.door, "", 64),
     vaultModel: str(v.vaultModel, "", 64),
     vaultClosed: num(v.vaultClosed, 0, -720, 720),

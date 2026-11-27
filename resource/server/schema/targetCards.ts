@@ -83,5 +83,43 @@ export const rewardCard: CardSpec = {
       min: 0,
       max: 100,
     },
+    {
+      widget: "list",
+      path: "loot",
+      label: "ADMIN_F_LOOT",
+      hint: "ADMIN_H_LOOT",
+      addLabel: "ADMIN_ADD_LOOT",
+      max: 20,
+      newRow: { item: "rolex", min: 1, max: 1, weight: 10 },
+      rows: [
+        {
+          widget: "text",
+          path: "item",
+          lookup: "item",
+          label: "ADMIN_F_LOOT_ITEM",
+        },
+        {
+          widget: "number",
+          path: "min",
+          label: "ADMIN_F_LOOT_MIN",
+          min: 1,
+          max: 100,
+        },
+        {
+          widget: "number",
+          path: "max",
+          label: "ADMIN_F_LOOT_MAX",
+          min: 1,
+          max: 100,
+        },
+        {
+          widget: "number",
+          path: "weight",
+          label: "ADMIN_F_LOOT_WEIGHT",
+          min: 0,
+          max: 1000,
+        },
+      ],
+    },
   ],
 };

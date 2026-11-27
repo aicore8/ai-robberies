@@ -5,13 +5,13 @@ import {
   isNear,
   notify,
 } from "@aicore8/lib/server";
-import { randomInt } from "@aicore8/lib/shared";
+import { pickWeighted, randomInt, rollChance } from "@aicore8/lib/shared";
 import { Locale } from "common";
 import type { Target } from "common/targets";
 import { content, core } from "../content";
 import { houses } from "../houses/houses";
 import { robberies } from "./robberies";
-import { robbed } from "./robbed";
+import { NOTE_ITEM, robbed } from "./robbed";
 
 /** A robbery after the start checks: the progress bar, then the loot if the player is still at the target. */
 export async function rob(source: number, target: Target): Promise<void> {
@@ -48,9 +48,37 @@ export async function rob(source: number, target: Target): Promise<void> {
     : 0;
   if (count > 0 && !inventory.addItem(source, target.reward, count))
     notify(source, Locale("ROB_NO_ROOM"), "warning");
+  // One loot table entry by weight on top of the fixed reward (kora_robberies' loot tables).
+  const loot = pickWeighted(target.loot);
+  const lootCount = loot ? randomInt(loot.min, loot.max) : 0;
+  if (loot && !inventory.addItem(source, loot.item, lootCount))
+    notify(source, Locale("ROB_NO_ROOM"), "warning");
+  // A register may hold a note with the place's safe code: the safe then opens without its minigame.
+  if (
+    target.kind === "register" &&
+    place.noteChance > 0 &&
+    rollChance(place.noteChance)
+  ) {
+    const text = Locale("ROB_NOTE_TEXT", place.label, randomInt(1000, 9999));
+    if (
+      inventory.addItem(source, NOTE_ITEM, 1, {
+        text,
+        description: text,
+        robberyPlace: place.id,
+      })
+    )
+      notify(source, Locale("ROB_NOTE_FOUND"), "info");
+  }
   if (cash > 0) notify(source, Locale("ROB_CASH", cash), "success");
   aiLog("robberies", `robbed ${target.id}`, {
     source,
-    metadata: { place: place.id, cash, reward: target.reward, count },
+    metadata: {
+      place: place.id,
+      cash,
+      reward: target.reward,
+      count,
+      loot: loot?.item ?? null,
+      lootCount,
+    },
   });
 }

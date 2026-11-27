@@ -19,6 +19,7 @@ export const targetsFile: FileSpec = {
     reward: "",
     rewardMin: 0,
     rewardMax: 0,
+    loot: [],
     door: "",
     vaultModel: "",
     vaultClosed: 0,
@@ -50,6 +51,20 @@ export const targetsFile: FileSpec = {
     reward: { type: "text", lookup: "item", min: 0, max: 48 },
     rewardMin: { type: "number", min: 0, max: 100, integer: true },
     rewardMax: { type: "number", min: 0, max: 100, integer: true },
+    loot: {
+      type: "list",
+      max: 20,
+      optional: true,
+      of: {
+        type: "object",
+        fields: {
+          item: { type: "text", lookup: "item", min: 1, max: 48 },
+          min: { type: "number", min: 1, max: 100, integer: true },
+          max: { type: "number", min: 1, max: 100, integer: true },
+          weight: { type: "number", min: 0, max: 1000, integer: true },
+        },
+      },
+    },
     door: { type: "text", min: 0, max: 64 },
     vaultModel: { type: "text", min: 0, max: 64 },
     vaultClosed: { type: "number", min: -720, max: 720 },

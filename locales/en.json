@@ -143,5 +143,21 @@
   "ADMIN_F_DIFFICULTY": "Difficulty",
   "ADMIN_O_EASY": "Easy",
   "ADMIN_O_MEDIUM": "Medium",
-  "ADMIN_O_HARD": "Hard"
+  "ADMIN_O_HARD": "Hard",
+  "ROB_ERR_HOURS": "Nothing worth taking here at this hour",
+  "ROB_NOTE_TEXT": "{0} safe: {1}",
+  "ROB_NOTE_FOUND": "A note was tucked under the till",
+  "ROB_NOTE_USED": "You dial the code from the note",
+  "ADMIN_F_OPEN_FROM": "Robbable from",
+  "ADMIN_F_OPEN_TO": "Robbable until",
+  "ADMIN_H_OPEN_HOURS": "Server clock hours, both included; a span past midnight wraps (22 to 4). The same hour twice: any time.",
+  "ADMIN_F_NOTE_CHANCE": "Safe code note",
+  "ADMIN_H_NOTE_CHANCE": "Chance a robbed register leaves a note with this place's safe code; the safe then opens without its minigame and the note is used up.",
+  "ADMIN_F_LOOT": "Loot table",
+  "ADMIN_H_LOOT": "One row is picked by weight on top of the fixed reward. Leave empty for none.",
+  "ADMIN_ADD_LOOT": "Add loot",
+  "ADMIN_F_LOOT_ITEM": "Item",
+  "ADMIN_F_LOOT_MIN": "Min",
+  "ADMIN_F_LOOT_MAX": "Max",
+  "ADMIN_F_LOOT_WEIGHT": "Weight"
 }

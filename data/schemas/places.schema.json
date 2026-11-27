@@ -56,6 +56,24 @@
           "minimum": 0,
           "maximum": 100
         },
+        "openFrom": {
+          "description": "Robbable from: Server clock hours, both included; a span past midnight wraps (22 to 4). The same hour twice: any time.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "openTo": {
+          "description": "Robbable until: Server clock hours, both included; a span past midnight wraps (22 to 4). The same hour twice: any time.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "noteChance": {
+          "description": "Safe code note: Chance a robbed register leaves a note with this place's safe code; the safe then opens without its minigame and the note is used up.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
         "blip": {
           "description": "Show on the map",
           "type": "boolean"

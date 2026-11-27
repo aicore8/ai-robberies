@@ -8,6 +8,21 @@ import {
 } from "@aicore8/lib/server";
 import { Locale } from "common";
 import { ANIMS, AUTO_MINIGAME, type Target } from "common/targets";
+import { NOTE_ITEM } from "./robbed";
+
+/** Spends a safe code note of this place the player carries; true when there was one. */
+function useNote(source: number, place: string): boolean {
+  const note = inventory
+    .getItems(source)
+    .find(
+      (stack) =>
+        stack.name === NOTE_ITEM && stack.metadata.robberyPlace === place,
+    );
+  return (
+    note !== undefined &&
+    inventory.removeItem(source, NOTE_ITEM, 1, undefined, note.slot)
+  );
+}
 
 /**
  * Robberies in progress (one per player, freed on drop), who works on which target, and the police alerts already
@@ -57,6 +72,10 @@ class Robberies {
     const game =
       target.minigame === "auto" ? AUTO_MINIGAME[target.kind] : target.minigame;
     if (game === "none") return true;
+    if (target.kind === "safe" && useNote(source, target.place)) {
+      notify(source, Locale("ROB_NOTE_USED"), "success");
+      return true;
+    }
     const outcome = await minigameFor(source, {
       game,
       difficulty: target.difficulty,

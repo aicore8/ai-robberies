@@ -16,7 +16,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_2": {
     "label": "Strawberry 24/7",
@@ -34,7 +35,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_3": {
     "label": "Davis LTD",
@@ -52,7 +54,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_4": {
     "label": "Mirror Park LTD",
@@ -70,7 +73,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_5": {
     "label": "Vinewood 24/7",
@@ -88,7 +92,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_6": {
     "label": "Richman Glen LTD",
@@ -106,7 +111,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_7": {
     "label": "Palomino 24/7",
@@ -124,7 +130,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_8": {
     "label": "Senora 24/7",
@@ -142,7 +149,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_9": {
     "label": "Sandy Shores 24/7",
@@ -160,7 +168,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_10": {
     "label": "Harmony 24/7",
@@ -178,7 +187,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_11": {
     "label": "Mount Chiliad 24/7",
@@ -196,7 +206,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_12": {
     "label": "Grapeseed LTD",
@@ -214,7 +225,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_13": {
     "label": "Chumash 24/7",
@@ -232,7 +244,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_14": {
     "label": "Banham Canyon 24/7",
@@ -250,7 +263,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_15": {
     "label": "Morningwood Rob's Liquor",
@@ -268,7 +282,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_16": {
     "label": "Vespucci Canals Rob's Liquor",
@@ -286,7 +301,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_17": {
     "label": "Murrieta Heights Rob's Liquor",
@@ -304,7 +320,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_18": {
     "label": "Great Ocean Rob's Liquor",
@@ -322,7 +339,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_19": {
     "label": "Route 68 Liquor Barn",
@@ -340,7 +358,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_20": {
     "label": "Paleto Bay Liquor",
@@ -358,7 +377,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "store_21": {
     "label": "Paleto Bay 24/7",
@@ -376,7 +396,8 @@
       "y": 0,
       "z": 0,
       "heading": 0
-    }
+    },
+    "noteChance": 25
   },
   "bank_2": {
     "label": "Hawick Fleeca",
