@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/aicore8/ai-robberies/compare/v0.2.5...v0.3.0) (2026-11-28)
+
+
+### New Features
+
+* opening hours, safe code notes, loot tables ([37e656e](https://github.com/aicore8/ai-robberies/commit/37e656e718fef81df755797204a7ba790a9c1253))
+
 ## [0.2.5](https://github.com/aicore8/ai-robberies/compare/v0.2.4...v0.2.5) (2026-11-18)
 
 
