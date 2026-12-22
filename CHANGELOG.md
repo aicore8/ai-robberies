@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/aicore8/ai-robberies/compare/v0.3.0...v0.3.1) (2026-12-22)
+
+
+### Documentation
+
+* menus, prompts and progress come from ai-lib ([484579e](https://github.com/aicore8/ai-robberies/commit/484579e4a01bea6fecdbef11cff454bbf3f15680))
+* **rules:** match the note to the current code ([14b7a3b](https://github.com/aicore8/ai-robberies/commit/14b7a3b6ae64c3a23d86fdf3b2668c13a1d500e5))
+
 ## [0.3.0](https://github.com/aicore8/ai-robberies/compare/v0.2.5...v0.3.0) (2026-11-28)
 
 
